@@ -29,6 +29,7 @@ public class ConsultationMapper {
                 consultation.getIdConsultation(),
                 consultation.getRegistratioDate(),
                 consultation.getDoctorId(),
+                value(consultation.getEmployeeFullName()),
                 value(consultation.getPersonCharge()),
                 number(consultation.getDocumentNumber()),
                 value(consultation.getPetName()),

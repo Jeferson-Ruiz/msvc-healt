@@ -39,6 +39,8 @@ public class ConsultationPersistenceAdapter implements ConsultationRepositoryPor
         entity.setIdConsultation(consultation.getIdConsultation());
         entity.setRegistratioDate(consultation.getRegistratioDate());
         entity.setDoctorId(consultation.getDoctorId());
+        entity.setEmployeeFullName(
+                consultation.getEmployeeFullName() == null ? null : consultation.getEmployeeFullName().value());
 
         entity.setPersonCharge(consultation.getPersonCharge().value());
         entity.setDocumentNumber(consultation.getDocumentNumber().value());
@@ -96,6 +98,7 @@ public class ConsultationPersistenceAdapter implements ConsultationRepositoryPor
                 jpa.getIdConsultation(),
                 jpa.getRegistratioDate(),
                 jpa.getDoctorId(),
+                jpa.getEmployeeFullName() == null ? null : new NormalizedText(jpa.getEmployeeFullName()),
                 jpa.getPersonCharge() == null ? null : new NormalizedText(jpa.getPersonCharge()),
                 jpa.getDocumentNumber() == null ? null : new NormalizedNumber(jpa.getDocumentNumber()),
                 jpa.getPetName() == null ? null : new NormalizedText(jpa.getPetName()),

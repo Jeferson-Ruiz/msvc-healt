@@ -7,6 +7,7 @@ public record ConsultationResponseDto(
         Long id,
         LocalDateTime registratioDate,
         Long doctorId,
+        String employeeFullName,
         String personCharge,
         String documentNumber,
         String petName,

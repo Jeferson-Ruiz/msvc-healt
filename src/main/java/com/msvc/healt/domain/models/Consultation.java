@@ -8,6 +8,7 @@ public class Consultation {
     private Long idConsultation;
     private LocalDateTime registratioDate;
     private Long doctorId;
+    private NormalizedText employeeFullName;
     private NormalizedText personCharge;
     private NormalizedNumber documentNumber;
     private NormalizedText petName;
@@ -23,11 +24,13 @@ public class Consultation {
     }
 
     public Consultation(Long idConsultation, LocalDateTime registratioDate, Long doctorId,
-            NormalizedText personCharge, NormalizedNumber documentNumber, NormalizedText petName, Integer age,
-            Sex sex, String reasonInquiry, String diagnosis, String observations, Pet pet, Owner owner) {
+            NormalizedText employeeFullName, NormalizedText personCharge, NormalizedNumber documentNumber,
+            NormalizedText petName, Integer age, Sex sex, String reasonInquiry, String diagnosis,
+            String observations, Pet pet, Owner owner) {
         this.idConsultation = idConsultation;
         this.registratioDate = registratioDate;
         this.doctorId = doctorId;
+        this.employeeFullName = employeeFullName;
         this.personCharge = personCharge;
         this.documentNumber = documentNumber;
         this.petName = petName;
@@ -62,6 +65,14 @@ public class Consultation {
 
     public void setDoctorId(Long doctorId) {
         this.doctorId = doctorId;
+    }
+
+    public NormalizedText getEmployeeFullName() {
+        return employeeFullName;
+    }
+
+    public void setEmployeeFullName(NormalizedText employeeFullName) {
+        this.employeeFullName = employeeFullName;
     }
 
     public NormalizedText getPersonCharge() {

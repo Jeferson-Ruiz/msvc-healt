@@ -35,6 +35,9 @@ public class ConsultationEntityJpa {
     @Column(name = "con_doctor_id", nullable = false)
     private Long doctorId;
 
+    @Column(name = "con_employee_full_name", length = 100)
+    private String employeeFullName;
+
     @Column(name = "con_person_charge", nullable = false, length = 100)
     private String personCharge;
 
