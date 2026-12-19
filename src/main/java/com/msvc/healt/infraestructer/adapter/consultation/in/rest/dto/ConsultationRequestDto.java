@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record ConsultationRequestDto(
-        @NotNull Long doctorId,
+        @NotNull String doctorCode,
         @NotBlank String personCharge,
         @NotBlank String documentNumber,
         @NotBlank String petName,

@@ -32,8 +32,8 @@ public class ConsultationEntityJpa {
     @Column(name = "con_registration_date", nullable = false)
     private LocalDateTime registratioDate;
 
-    @Column(name = "con_doctor_id", nullable = false)
-    private Long doctorId;
+    @Column(name = "con_doctor_code", nullable = false)
+    private String doctorCode;
 
     @Column(name = "con_employee_full_name", length = 100)
     private String employeeFullName;

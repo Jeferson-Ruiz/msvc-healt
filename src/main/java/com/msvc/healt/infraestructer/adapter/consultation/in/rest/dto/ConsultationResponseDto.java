@@ -6,7 +6,7 @@ import com.msvc.healt.domain.models.Sex;
 public record ConsultationResponseDto(
         Long id,
         LocalDateTime registratioDate,
-        Long doctorId,
+        String doctorCode,
         String employeeFullName,
         String personCharge,
         String documentNumber,

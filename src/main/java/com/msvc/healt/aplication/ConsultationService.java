@@ -38,7 +38,7 @@ public class ConsultationService implements ConsultationUseCase {
         validateInfoConsultation(consultation);
         consultation.setRegistratioDate(LocalDateTime.now());
 
-        String employeeFullName = getFullName(consultation.getDoctorId());
+        String employeeFullName = getFullName(consultation.getDoctorCode());
         Owner owner = getOwnerByDocumentNumber(consultation.getDocumentNumber().value());
 
         consultation.setEmployeeFullName(new NormalizedText(employeeFullName));
@@ -77,7 +77,7 @@ public class ConsultationService implements ConsultationUseCase {
     }
 
     // helpers
-    private List<Consultation> sortByRegistrationDate(List<Consultation> consultations)  {
+    private List<Consultation> sortByRegistrationDate(List<Consultation> consultations) {
         return consultations.stream()
                 .sorted(Comparator.comparing(Consultation::getRegistratioDate))
                 .toList();
@@ -88,14 +88,18 @@ public class ConsultationService implements ConsultationUseCase {
                 .orElse(null);
     }
 
-    private String getFullName(Long id) {
-        return employeePort.findFullNameById(id)
-                .orElseThrow(() -> new EntityNotFoundException(id));
+    private String getFullName(String code) {
+        return employeePort.findFullNameByCode(code)
+                .orElseThrow(() -> new EntityNotFoundException("empleado no enco"));
     }
 
     private void validateInfoConsultation(Consultation consultation) {
+
         if (consultation == null) {
-            throw new IllegalArgumentException("La consulta es obligatoria");
+            throw new IllegalArgumentException("La inforacion de la consulta es obligatoria");
+        }
+        if (consultation.getDoctorCode() == null) {
+            throw new IllegalArgumentException("El número del empleado responsable es obligatorio");
         }
         if (consultation.getDocumentNumber() == null) {
             throw new IllegalArgumentException("El número de documento del propietario es obligatorio");

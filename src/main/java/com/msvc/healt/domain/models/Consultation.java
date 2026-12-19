@@ -7,7 +7,7 @@ import com.msvc.healt.domain.NormalizedText;
 public class Consultation {
     private Long idConsultation;
     private LocalDateTime registratioDate;
-    private Long doctorId;
+    private String doctorCode;
     private NormalizedText employeeFullName;
     private NormalizedText personCharge;
     private NormalizedNumber documentNumber;
@@ -23,13 +23,13 @@ public class Consultation {
     public Consultation() {
     }
 
-    public Consultation(Long idConsultation, LocalDateTime registratioDate, Long doctorId,
+    public Consultation(Long idConsultation, LocalDateTime registratioDate, String doctorCode,
             NormalizedText employeeFullName, NormalizedText personCharge, NormalizedNumber documentNumber,
             NormalizedText petName, Integer age, Sex sex, String reasonInquiry, String diagnosis,
             String observations, Pet pet, Owner owner) {
         this.idConsultation = idConsultation;
         this.registratioDate = registratioDate;
-        this.doctorId = doctorId;
+        this.doctorCode = doctorCode;
         this.employeeFullName = employeeFullName;
         this.personCharge = personCharge;
         this.documentNumber = documentNumber;
@@ -59,12 +59,12 @@ public class Consultation {
         this.registratioDate = registratioDate;
     }
 
-    public Long getDoctorId() {
-        return doctorId;
+    public String getDoctorCode() {
+        return doctorCode;
     }
 
-    public void setDoctorId(Long doctorId) {
-        this.doctorId = doctorId;
+    public void setDoctorCode(String doctorCode) {
+        this.doctorCode = doctorCode;
     }
 
     public NormalizedText getEmployeeFullName() {

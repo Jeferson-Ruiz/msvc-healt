@@ -27,16 +27,16 @@ public class EmployeeHttpAdapter implements EmployeePort {
     }
 
     @Override
-    public Optional<String> findFullNameById(Long employeeId) {
+    public Optional<String> findFullNameByCode(String code) {
         try {
             String fullName = restClient.get()
-                    .uri("/employee/id?id={id}", employeeId)
+                    .uri("/employee/code?code={code}", code)
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + token())
                     .retrieve()
                     .body(String.class);
             return Optional.ofNullable(fullName).filter(name -> !name.isBlank());
         } catch (Exception e) {
-            log.error("No se pudo obtener el nombre del empleado {}", employeeId, e);
+            log.error("No se pudo obtener el nombre del empleado {}", code, e);
             return Optional.empty();
         }
     }

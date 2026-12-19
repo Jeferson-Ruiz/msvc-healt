@@ -12,7 +12,7 @@ public class ConsultationMapper {
         Consultation consultation = new Consultation();
         consultation.setIdConsultation(null);
         consultation.setRegistratioDate(null);
-        consultation.setDoctorId(dto.doctorId());
+        consultation.setDoctorCode(dto.doctorCode());
         consultation.setPersonCharge(new NormalizedText(dto.personCharge()));
         consultation.setDocumentNumber(new NormalizedNumber(dto.documentNumber()));
         consultation.setPetName(new NormalizedText(dto.petName()));
@@ -28,7 +28,7 @@ public class ConsultationMapper {
         return new ConsultationResponseDto(
                 consultation.getIdConsultation(),
                 consultation.getRegistratioDate(),
-                consultation.getDoctorId(),
+                consultation.getDoctorCode(),
                 value(consultation.getEmployeeFullName()),
                 value(consultation.getPersonCharge()),
                 number(consultation.getDocumentNumber()),
