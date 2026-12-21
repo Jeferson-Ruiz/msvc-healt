@@ -79,7 +79,8 @@ public class ConsultationService implements ConsultationUseCase {
     // helpers
     private List<Consultation> sortByRegistrationDate(List<Consultation> consultations) {
         return consultations.stream()
-                .sorted(Comparator.comparing(Consultation::getRegistratioDate))
+                .sorted(Comparator.comparing(Consultation::getRegistratioDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();
     }
 

@@ -106,13 +106,15 @@ public class PetService implements PetUseCase {
 
     private List<Pet> sortedListByDate(List<Pet> list) {
         return list.stream()
-                .sorted(Comparator.comparing(Pet::getRegistrationDate))
+                .sorted(Comparator.comparing(Pet::getRegistrationDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();
     }
 
     private List<Pet> sortedListByName(List<Pet> list) {
         return list.stream()
-                .sorted(Comparator.comparing(Pet::getName, Comparator.comparing(NormalizedText::value)))
+                .sorted(Comparator.comparing(Pet::getName,
+                        Comparator.nullsLast(Comparator.comparing(NormalizedText::value))))
                 .toList();
     }
 

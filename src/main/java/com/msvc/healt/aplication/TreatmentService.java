@@ -47,7 +47,8 @@ public class TreatmentService implements TreatmentUseCase {
     @Override
     public List<Treatment> searchAll() {
         return treatmentRepositoryPort.findAll().stream()
-                .sorted(Comparator.comparing(Treatment::getRegistrationDate))
+                .sorted(Comparator.comparing(Treatment::getRegistrationDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();
     }
 

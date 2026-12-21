@@ -53,6 +53,6 @@ public class OwnerEntityJpa {
     @OneToMany(mappedBy = "owner")
     private Set<PetEntityJpa> pets = new HashSet<>();
 
-    @Column(name = "own_registration_date")
+    @Column(name = "own_registration_date", nullable = false)
     private LocalDate registrationDate;
 }

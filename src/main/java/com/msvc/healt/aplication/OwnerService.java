@@ -39,7 +39,8 @@ public class OwnerService implements OwnerUseCase {
     public List<Owner> searchAll() {
         return ownerRepositoryPort.findAll()
                 .stream()
-                .sorted(Comparator.comparing(Owner::getRegistrationDate))
+                .sorted(Comparator.comparing(Owner::getRegistrationDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();
     }
 
@@ -52,7 +53,9 @@ public class OwnerService implements OwnerUseCase {
     @Override
     public List<Owner> searchByName(String name) {
         return ownerRepositoryPort.findByName(name).stream()
-                .sorted(Comparator.comparing(Owner::getRegistrationDate)).toList();
+                .sorted(Comparator.comparing(Owner::getRegistrationDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
+                .toList();
     }
 
     @Override
